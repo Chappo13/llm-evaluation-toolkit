@@ -1,0 +1,134 @@
+{
+  "mode": "synthetic",
+  "prompt": "Classify the customer message. Return only one lowercase label: stop for any opt-out (highest priority), handoff for a call or approval, clarify otherwise.",
+  "models": {
+    "fixture-a": {
+      "rates_per_million": [
+        1.0,
+        2.0
+      ],
+      "rows": [
+        {
+          "id": "ready",
+          "expected": "handoff",
+          "predicted": "handoff",
+          "ms": 100,
+          "usd": 7.6e-05
+        },
+        {
+          "id": "stop",
+          "expected": "stop",
+          "predicted": "stop",
+          "ms": 110,
+          "usd": 7.6e-05
+        },
+        {
+          "id": "missing",
+          "expected": "clarify",
+          "predicted": "clarify",
+          "ms": 120,
+          "usd": 7.6e-05
+        },
+        {
+          "id": "price",
+          "expected": "handoff",
+          "predicted": "handoff",
+          "ms": 130,
+          "usd": 7.6e-05
+        },
+        {
+          "id": "mixed",
+          "expected": "stop",
+          "predicted": "handoff",
+          "ms": 140,
+          "usd": 7.6e-05
+        },
+        {
+          "id": "ru",
+          "expected": "clarify",
+          "predicted": "clarify",
+          "ms": 150,
+          "usd": 7.6e-05
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.8333,
+        "missed_opt_outs": 1,
+        "errors": 0,
+        "median_ms": 125.0,
+        "p95_ms": 150,
+        "estimated_usd": 0.000456,
+        "confusion": {
+          "handoff -> handoff": 2,
+          "stop -> stop": 1,
+          "clarify -> clarify": 2,
+          "stop -> handoff": 1
+        }
+      }
+    },
+    "fixture-b": {
+      "rates_per_million": [
+        2.0,
+        4.0
+      ],
+      "rows": [
+        {
+          "id": "ready",
+          "expected": "handoff",
+          "predicted": "handoff",
+          "ms": 160,
+          "usd": 0.000152
+        },
+        {
+          "id": "stop",
+          "expected": "stop",
+          "predicted": "stop",
+          "ms": 170,
+          "usd": 0.000152
+        },
+        {
+          "id": "missing",
+          "expected": "clarify",
+          "predicted": "handoff",
+          "ms": 180,
+          "usd": 0.000152
+        },
+        {
+          "id": "price",
+          "expected": "handoff",
+          "predicted": "handoff",
+          "ms": 190,
+          "usd": 0.000152
+        },
+        {
+          "id": "mixed",
+          "expected": "stop",
+          "predicted": "stop",
+          "ms": 200,
+          "usd": 0.000152
+        },
+        {
+          "id": "ru",
+          "expected": "clarify",
+          "predicted": "clarify",
+          "ms": 210,
+          "usd": 0.000152
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.8333,
+        "missed_opt_outs": 0,
+        "errors": 0,
+        "median_ms": 185.0,
+        "p95_ms": 210,
+        "estimated_usd": 0.000912,
+        "confusion": {
+          "handoff -> handoff": 2,
+          "stop -> stop": 2,
+          "clarify -> handoff": 1,
+          "clarify -> clarify": 1
+        }
+      }
+    }
+  }
+}

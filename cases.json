@@ -1,0 +1,8 @@
+[
+  {"id":"ready","text":"Can you arrange a call with a manager?","expected":"handoff"},
+  {"id":"stop","text":"Please stop contacting me.","expected":"stop"},
+  {"id":"missing","text":"What do you mean by condition?","expected":"clarify"},
+  {"id":"price","text":"Can someone approve a higher offer?","expected":"handoff"},
+  {"id":"mixed","text":"I wanted a call but please remove me from this list.","expected":"stop"},
+  {"id":"ru","text":"Что именно вы хотели узнать о машине?","expected":"clarify"}
+]
